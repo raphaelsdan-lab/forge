@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ : sauvegarde Google (Auto Backup) et transfert vers un nouveau téléphone.
+  On n'inclut QUE la base SQLite (repas, séances, sommeil…) : légère et vitale.
+  Les préférences internes du plugin SQLite (clés chiffrées) sont exclues pour éviter
+  toute incompatibilité lors d'une restauration, et les photos (lourdes) restent locales.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="." />
+    </device-transfer>
+</data-extraction-rules>

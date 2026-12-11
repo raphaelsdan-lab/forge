@@ -1,0 +1,226 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #000000;
+  --color-surface: #101015;
+  --color-surface-2: #1a1a21;
+  --color-surface-3: #26262f;
+  --color-line: rgb(255 255 255 / 0.075);
+  --color-line-strong: rgb(255 255 255 / 0.15);
+  --color-ink: #f4f4f5;
+  --color-muted: #a1a1aa;
+  --color-faint: #6b6b74;
+
+  --color-kcal: #34d399;
+  --color-protein: #a78bfa;
+  --color-carbs: #fbbf24;
+  --color-fat: #f472b6;
+  --color-water: #38bdf8;
+  --color-ok: #34d399;
+  --color-off: #fb923c;
+  --color-plan: #38bdf8;
+  --color-danger: #f87171;
+  --color-indigo: #818cf8;
+  --color-coral: #fb7185;
+  --color-teal: #2dd4bf;
+  --color-sky: #38bdf8;
+  --color-amber: #fbbf24;
+
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-in: slide-in 260ms var(--ease-out-soft);
+  --animate-sheet-up: sheet-up 280ms var(--ease-out-soft);
+  --animate-fade-in: fade-in 180ms ease-out;
+  --animate-pop: pop 260ms var(--ease-out-soft);
+  --animate-check: check-pop 380ms var(--ease-out-soft);
+  --animate-confetti: confetti var(--dur, 1900ms) linear forwards;
+  --animate-wiggle: wiggle 600ms var(--ease-out-soft);
+  --animate-celebrate: celebrate 1900ms var(--ease-out-soft) forwards;
+
+  @keyframes slide-in {
+    from { transform: translateX(28%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes check-pop {
+    0% { transform: scale(0.7); }
+    55% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+  /* Explosion depuis le centre, puis retombée en flottant (gravité) */
+  @keyframes confetti {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.4); opacity: 1; animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); }
+    35% { transform: translate3d(var(--x1), var(--y1), 0) rotate(calc(var(--rot) * 0.4)) scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.7, 0.6); }
+    80% { opacity: 1; }
+    100% { transform: translate3d(var(--x2), var(--y2), 0) rotate(var(--rot)) scale(0.9); opacity: 0; }
+  }
+  @keyframes wiggle {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-18deg) scale(1.25); }
+    50% { transform: rotate(14deg) scale(1.15); }
+    75% { transform: rotate(-6deg) scale(1.05); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+  @keyframes celebrate {
+    0% { transform: translateY(12px) scale(0.85); opacity: 0; }
+    15% { transform: translateY(0) scale(1.04); opacity: 1; }
+    25% { transform: scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-8px); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.92); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
+
+/* Hors @theme : toujours émise (utilisée par .stagger) */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+:root {
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --nav-h: 68px;
+  color-scheme: dark;
+}
+
+@layer base {
+html,
+body,
+#root {
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+  -webkit-user-select: text;
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+}
+
+.pt-safe {
+  padding-top: var(--sat);
+}
+.pb-safe {
+  padding-bottom: var(--sab);
+}
+.pb-nav {
+  padding-bottom: calc(var(--nav-h) + var(--sab) + 24px);
+}
+
+.scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.press {
+  transition: transform 120ms ease, background-color 160ms ease, opacity 160ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Champs de saisie numériques sans flèches */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='range'] {
+  accent-color: var(--color-kcal);
+}
+}
+
+@layer components {
+  /* Apparition en cascade des blocs d'un écran */
+  .stagger > * {
+    animation: fade-up 460ms var(--ease-out-soft) both;
+  }
+  .stagger > *:nth-child(2) { animation-delay: 40ms; }
+  .stagger > *:nth-child(3) { animation-delay: 80ms; }
+  .stagger > *:nth-child(4) { animation-delay: 120ms; }
+  .stagger > *:nth-child(5) { animation-delay: 160ms; }
+  .stagger > *:nth-child(6) { animation-delay: 200ms; }
+  .stagger > *:nth-child(7) { animation-delay: 240ms; }
+  .stagger > *:nth-child(8) { animation-delay: 280ms; }
+  .stagger > *:nth-child(n + 9) { animation-delay: 320ms; }
+
+  /* Reflet doux en haut des cartes : donne du relief sans alourdir */
+  .sheen {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0) 42%);
+  }
+  /* Lueur d'ambiance derrière le haut de chaque onglet (menthe + violet = calories + protéines) */
+  .ambient {
+    background:
+      radial-gradient(70% 55% at 12% 0%, rgb(52 211 153 / 0.17), transparent 70%),
+      radial-gradient(60% 50% at 95% 6%, rgb(167 139 250 / 0.16), transparent 70%);
+  }
+  .hero-glow {
+    background-image:
+      radial-gradient(120% 90% at 0% 0%, rgb(52 211 153 / 0.10), transparent 55%),
+      radial-gradient(90% 80% at 100% 100%, rgb(167 139 250 / 0.10), transparent 60%);
+  }
+}
+
+/* iPhone : un champ < 16 px provoque un zoom automatique au focus */
+@supports (-webkit-touch-callout: none) {
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
